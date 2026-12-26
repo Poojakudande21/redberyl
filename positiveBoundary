@@ -2,45 +2,34 @@ package redberyl;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.Select;
 
-public class positiveBoundary {
-     public static void main(String[] args) throws InterruptedException {
-		WebDriver driver = new ChromeDriver();
-		driver.manage().window().maximize();
-	    driver.navigate().to("url");
-	    Thread.sleep(2000);
-	    
-	    WebElement title = driver.findElement(By.id("title"));
-	        title.sendKeys("India");
-		    Thread.sleep(2000);
- 
-		    WebElement email = driver.findElement(By.id("email"));
-	        title.sendKeys("India@gmail.com");
-		    Thread.sleep(2000);
-		    
-		    
-		    WebElement dropdown = driver.findElement(By.id("priority"));
-		    Select sel = new Select(dropdown);
-		    sel.selectByIndex(2);
-		    Thread.sleep(2000);
-		    
-		    WebElement submit = driver.findElement(By.id("submit-ticket"));
-		    submit.click();
-		    Thread.sleep(2000);
+public class PositiveBoundary {
+    public static void main(String[] args) {
+        WebDriver driver = new ChromeDriver();
 
-		    WebElement titleInlineError = driver.findElement(By.id("title-error"));
-		    WebElement successMsg = driver.findElement(By.id("success-message"));
-		    
-		    if(titleInlineError.equals(successMsg)) {
-		    	System.out.println("Successfully ticket is created");
-		    }
-		    else {
-		    	System.out.println("Unsuccessful");
-		    }   
-	       driver.quit(); 
-	}
-	
+        try {
+            driver.get("YOUR_URL");
+
+            driver.findElement(By.id("title")).sendKeys("Login");
+            driver.findElement(By.id("email")).sendKeys("india@gmail.com");
+
+            Select priority = new Select(driver.findElement(By.id("priority")));
+            priority.selectByVisibleText("High");
+
+            driver.findElement(By.id("submit-ticket")).click();
+
+            String actual = driver.findElement(By.id("success-message")).getText();
+            String expected = "Ticket created successfully";
+
+            if (actual.trim().equals(expected)) {
+                System.out.println("PASS");
+            } else {
+                System.out.println("FAIL: " + actual);
+            }
+        } finally {
+            driver.quit();
+        }
+    }
 }
